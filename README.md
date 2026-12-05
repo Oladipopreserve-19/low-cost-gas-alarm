@@ -44,12 +44,22 @@ GPIO25 ── 1k ── NPN base;  buzzer between 5V and collector;  emitter to 
 4. Upload, then open the Serial Monitor at 115200 baud.
 5. To get alerts, install the ntfy app on your phone and subscribe to the same topic.
 
+## Calibrate against a reference meter
+Log the device next to a calibrated CO or gas meter, put both readings in one CSV (`response`, `ref_ppm`), then:
+```bash
+python3 tools/calibrate.py my_calibration.csv --warn-ppm <level> --alarm-ppm <level>
+```
+It prints `CAL_A`, `CAL_B` and the matching thresholds for `config.h`.
+
+## Open database and collaboration
+There is no public database of low-cost gas sensor data from Nigerian homes yet. The `data/` folder is the start of one: anyone can add field or bench data using the templates and validator. See `data/README.md` and `CONTRIBUTING.md`. Data are CC BY 4.0 and contributors are credited.
+
 ## Run the logic tests on a computer
 The alarm logic is in `alarm_logic.h` with no hardware dependencies.
 ```bash
 cd test && g++ -std=c++17 -Wall -I../firmware/gas_alarm test_alarm_logic.cpp -o t && ./t
 ```
-Expected: `30 passed, 0 failed`.
+Expected: `30 passed, 0 failed`. Python tools: `python3 tools/test_calibrate.py` and `python3 tools/test_validate.py`. All tests run automatically on GitHub for every change.
 
 ## Test plan for the prototype
 1. **Burn-in.** Power a new sensor for 24 to 48 hours before calibration.
@@ -74,5 +84,5 @@ Safety for testing: never test with an open flame, never run a generator indoors
 ## Data and privacy
 Alerts contain only the device name and state. If you log data to a server in Nigeria, follow the Nigeria Data Protection Act 2023.
 
-## Licence
-MIT. See `LICENSE`.
+## Licence and citation
+Code: MIT (see `LICENSE`). Data in `data/`: CC BY 4.0. Citation details: `CITATION.cff`.
