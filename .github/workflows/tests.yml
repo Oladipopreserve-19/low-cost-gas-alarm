@@ -1,0 +1,21 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Alarm logic tests (C++)
+        run: |
+          cd test
+          g++ -std=c++17 -Wall -I../firmware/gas_alarm test_alarm_logic.cpp -o t
+          ./t
+      - name: Calibration and validator tests (Python)
+        run: |
+          python3 tools/test_calibrate.py
+          python3 tools/test_validate.py
+      - name: Validate data submissions
+        run: |
+          shopt -s nullglob
+          dirs=(data/submissions/*/)
+          if [ ${#dirs[@]} -eq 0 ]; then echo "no submissions yet"; else python3 tools/validate_submission.py "${dirs[@]}"; fi
