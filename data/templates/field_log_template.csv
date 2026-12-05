@@ -1,0 +1,2 @@
+timestamp_utc,vout_v,rs_ohm,response,state,temperature_c,rh_percent,ref_co_ppm,ref_lel_percent,activity,quality_flag,notes
+2026-12-05T08:30:00Z,1.200,31667,1.00,WARMUP,29.5,71,,,none,1,EXAMPLE ROW - replace with real data

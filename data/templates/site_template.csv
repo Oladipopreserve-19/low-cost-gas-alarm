@@ -1,0 +1,2 @@
+submission_id,contributor_id,device_id,country,state,lga,setting,room_type,cooking_fuels,generator_nearby,sensor_model,sensing_material,dopant,fabrication_method,firmware_version,r_load_ohm,r0_ohm,reference_meter,reference_calibration_date,start_date,end_date,consent_obtained
+20261205_example_dev01,example,dev01,Nigeria,Kwara,Ilorin West,urban,kitchen,lpg;kerosene,outside,lab-made SnO2,SnO2,Pd,sol-gel,v0.1,10000,,none,,2026-12-05,2026-12-06,yes
