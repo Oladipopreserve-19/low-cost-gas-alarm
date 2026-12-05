@@ -1,0 +1,27 @@
+name: Data submission
+description: Share field or bench data from a gas alarm (no GitHub skills needed)
+title: "[Data] "
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. Please attach site.csv and log.csv made from the templates in data/templates. Do NOT include names, phone numbers, addresses or GPS."
+  - type: input
+    id: location
+    attributes: {label: "Country, state and LGA", placeholder: "Nigeria, Kwara, Ilorin West"}
+    validations: {required: true}
+  - type: input
+    id: sensor
+    attributes: {label: "Sensor model or material", placeholder: "lab-made SnO2 (Pd), sol-gel"}
+    validations: {required: true}
+  - type: dropdown
+    id: consent
+    attributes: {label: "Did the household consent to public release of the data?", options: ["Yes", "No"]}
+    validations: {required: true}
+  - type: textarea
+    id: files
+    attributes: {label: "Attach site.csv and log.csv here", description: "Drag files into this box"}
+    validations: {required: true}
+  - type: input
+    id: credit
+    attributes: {label: "How should we credit you? (name or ID, optional affiliation)"}
