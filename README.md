@@ -85,4 +85,4 @@ Safety for testing: never test with an open flame, never run a generator indoors
 Alerts contain only the device name and state. If you log data to a server in Nigeria, follow the Nigeria Data Protection Act 2023.
 
 ## Licence and citation
-Code: MIT (see `LICENSE`). Data in `data/`: CC BY 4.0. Citation details: `CITATION.cff`.
+Code: MIT (see `LICENSE`). Data in `data/`: CC BY 4.0. Citation details: `CITATION.cff`. Archived on Zenodo: https://doi.org/10.5281/zenodo.24855858 (all versions; v0.1.0 is https://doi.org/10.5281/zenodo.24855859).
